@@ -6,7 +6,24 @@
 
 압축을 풀고 `check_install.py`와 `first_ball.py`가 보이는 폴더를 VS Code에서 엽니다. 이 폴더가 책의 `duckbook`입니다. 모든 명령은 여기에서 실행합니다. 이미 책의 전용 환경을 만들었다면 가상환경 생성은 건너뜁니다.
 
-### Windows 11 · PowerShell
+### Windows 11 · Miniconda
+
+[Miniconda 설정과 1~3장 전체 실행 명령](MINICONDA.md) · [위키독스 환경 선택](https://wikidocs.net/481257#env-conda-step-1)
+
+기본 Python 버전은 그대로 두고 전용 환경을 사용합니다. 아래에서 환경 생성은 처음 한 번만, 활성화는 새 터미널을 열 때마다 실행합니다. 이미 duckbook이 있으면 먼저 환경과 버전을 확인하세요. 이 방법을 선택했다면 아래의 venv 설치 단계는 건너뜁니다.
+
+```powershell
+conda env list
+conda create -n duckbook python=3.12 pip
+conda activate duckbook
+python --version
+python -m pip install -r requirements.txt
+python -m pip check
+python check_install.py
+python check_physics.py
+```
+
+### Windows 11 · PowerShell (venv)
 
 ```powershell
 py -3.12 -m venv .venv
@@ -27,7 +44,7 @@ python3.12 -m venv .venv
 
 기본 실습만 진행한다면 설치 명령에서 `requirements.txt` 대신 `ch03/requirements.txt`를 사용하세요. 그래프와 GIF에는 전체 설치가 필요합니다.
 
-아래 표의 명령 앞에 Windows에서는 `.\.venv\Scripts\python.exe`, Linux에서는 `.venv/bin/python`을 붙입니다. macOS에서는 GUI를 여는 두 파일에만 `.venv/bin/mjpython`을 사용하고 나머지는 `.venv/bin/python`을 사용합니다.
+아래 표의 명령 앞에 활성화한 Miniconda에서는 `python`, Windows venv에서는 `.\.venv\Scripts\python.exe`, Linux에서는 `.venv/bin/python`을 붙입니다. macOS에서는 GUI를 여는 두 파일에만 `.venv/bin/mjpython`을 사용하고 나머지는 `.venv/bin/python`을 사용합니다.
 
 ## [1장 · 실험실 준비](https://wikidocs.net/481257)
 
@@ -43,9 +60,9 @@ python3.12 -m venv .venv
 
 `ch02/view_model.py models/01_box.xml`로 시작합니다. XML 경로는 스크립트 위치를 기준으로 읽습니다. 같은 방법으로 02_shapes.xml, 03_hierarchy.xml, 04_joints.xml, duck_leg.xml을 엽니다.
 
-- 자세 예시 — `ch02/view_model.py models/duck_leg.xml --hip -20 --knee 50`
-- 중력 관찰 — `ch02/view_model.py models/04_joints.xml --hip -30 --knee 45 --simulate`
-- 화면 없는 검사 — `ch02/check_model.py`
+- 자세 예시 · `ch02/view_model.py models/duck_leg.xml --hip -20 --knee 50`
+- 중력 관찰 · `ch02/view_model.py models/04_joints.xml --hip -30 --knee 45 --simulate`
+- 화면 없는 검사 · `ch02/check_model.py`
 
 ## [3장 · 상태 기록](https://wikidocs.net/482694)
 
