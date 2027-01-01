@@ -10,6 +10,16 @@
 
 [Miniconda 설정과 1~3장 전체 실행 명령](MINICONDA.md) · [위키독스 환경 선택](https://wikidocs.net/481257#env-conda-step-1)
 
+**검증 프로그램으로 진행하기** · Windows 11에 Miniconda가 있다면 [01-04 검증 프로그램](duckbook_0104_windows.py)을 사용할 수 있습니다. 실습 폴더에서 아래 명령을 실행하고 화면 안내를 따르세요. 환경 생성과 패키지 설치가 포함됩니다. [실행 방법과 결과 확인](MINICONDA.md#verify-0104)을 먼저 읽어 주세요.
+
+```powershell
+python .\duckbook_0104_windows.py
+```
+
+검증이 끝나면 현재 터미널에서 `conda activate duckbook`을 실행합니다. 그래프와 GIF까지 실습하려면 `python -m pip install -r requirements.txt`를 추가로 실행합니다. 환경을 다시 만들 필요는 없습니다.
+
+**직접 명령을 입력해 진행하기**
+
 기본 Python 버전은 그대로 두고 전용 환경을 사용합니다. 아래에서 환경 생성은 처음 한 번만, 활성화는 새 터미널을 열 때마다 실행합니다. 이미 duckbook이 있으면 먼저 환경과 버전을 확인하세요. 이 방법을 선택했다면 아래의 venv 설치 단계는 건너뜁니다.
 
 ```powershell

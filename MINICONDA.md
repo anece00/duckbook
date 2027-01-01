@@ -8,6 +8,44 @@
 2. [실습 ZIP](https://github.com/anece00/duckbook/raw/refs/heads/main/duckbook.zip)을 풀고 `check_install.py`, `ch02`, `ch03`가 함께 있는 폴더를 엽니다.
 3. VS Code의 터미널에서 PowerShell을 엽니다. 3장까지 모든 명령을 이 폴더에서 한 줄씩 실행합니다.
 
+<a id="verify-0104"></a>
+## 선택 실습 · 01-04 검증 프로그램으로 진행하기
+
+Windows 11과 Miniconda가 설치된 PC에서 [검증 프로그램 v2.0](duckbook_0104_windows.py)을 사용하면 아래의 환경 준비와 설치 명령을 일일이 입력하지 않아도 됩니다. **검사 중 Conda 환경을 만들고 pip를 업데이트하며 MuJoCo 3.14.0을 설치합니다.** 직접 진행하려면 이 상자를 건너뛰고 다음 절로 이동하세요.
+
+1. [위키독스 2단계](https://wikidocs.net/481257#env-conda-step-2)처럼 압축을 풀고 검증 프로그램과 check_install.py가 있는 폴더를 엽니다.
+2. Miniconda의 Python 3.9 이상으로 아래 명령을 실행합니다. PowerShell에서 python이나 conda를 찾지 못하면 Miniconda의 Anaconda Prompt에서 같은 폴더로 이동해 실행하세요.
+
+```powershell
+python .\duckbook_0104_windows.py
+```
+
+3. VS Code, Python 확장과 작업 폴더를 확인한 뒤 해당 질문에 y로 답합니다. 프로그램이 Conda와 환경 목록을 확인하고 duckbook이 없으면 새로 만듭니다. 설치 목록을 읽고 진행하려면 y를 입력하세요.
+4. 표시된 Python 3.12 64비트 경로를 VS Code에서 선택합니다. 기존 환경을 쓰는 경우 패키지 변경에 동의할 때만 y를 입력합니다. 기존 환경을 보존하려면 사용하지 않는 이름을 지정해 처음부터 실행하세요.
+
+```powershell
+python .\duckbook_0104_windows.py --env duckbook312
+```
+
+5. 설치 후 check_install.py로 버전과 경로를 확인합니다. 기존 파일이 원고와 다르면 별도 check_0104_ 폴더를 만들어 검사합니다.
+6. MuJoCo 창이 열리면 ×로 닫습니다. 실제로 창을 확인했을 때만 y를 입력합니다. 실습 폴더의 최신 `duckbook_0104_result_*.txt` 마지막 판정을 확인하세요.
+
+| 판정 | 의미와 다음 행동 |
+|---|---|
+| PASS | 명령과 사용자 화면 확인을 마쳤습니다. 아래의 활성화 명령으로 다음 실습을 시작합니다. |
+| HOLD | 확인을 보류했거나 환경 조건이 맞지 않습니다. 마지막 안내를 확인합니다. |
+| FAIL | 설치·실행 중 오류가 발생했습니다. 마지막 명령과 터미널 오류를 함께 확인합니다. |
+
+Windows 11 확인 전에 중단되면 결과 파일이 생기지 않을 수 있습니다. 결과 파일을 공유하기 전에는 경로와 사용자 정보가 있는지 확인하세요.
+
+프로그램 안에서 활성화한 환경은 종료 후 현재 터미널에 적용되지 않습니다. 다음 실습 전에 직접 활성화하세요. 다른 이름을 사용했다면 아래 이름도 바꿉니다.
+
+```powershell
+conda activate duckbook
+```
+
+검증 프로그램의 설치 범위는 01-04입니다. 그래프와 GIF를 포함한 전체 실습은 아래 4절의 전체 설치 명령을 사용합니다.
+
 ## 2. Conda 확인
 
 ```powershell
