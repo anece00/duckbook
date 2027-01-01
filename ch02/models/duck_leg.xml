@@ -1,0 +1,54 @@
+<mujoco model="educational_duck_ch02">
+  <compiler angle="degree" />
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" />
+  <default>
+    <geom contype="0" conaffinity="0" />
+  </default>
+  <worldbody>
+    <light pos="1 -2 3" dir="-0.3 0.5 -1" />
+    <geom name="floor" type="plane" size="2 2 0.1" rgba="0.85 0.88 0.92 1" />
+    <body name="torso" pos="0 0 0.50">
+      <geom name="torso_shell" type="ellipsoid" size="0.235 0.185 0.175" pos="-0.02 0 0.19" rgba="0.99 0.72 0.12 1" mass="0.7" />
+      <geom name="torso_box" type="box" size="0.08 0.06 0.04" pos="0 0 0.05" rgba="0.99 0.72 0.12 1" mass="0.1" />
+      <geom name="head" type="sphere" size="0.135" pos="0.15 0 0.40" rgba="0.99 0.72 0.12 1" mass="0.2" />
+      <geom name="beak_upper" type="box" size="0.075 0.07 0.022" pos="0.29 0 0.37" rgba="1 0.50 0.10 1" mass="0.03" />
+      <geom name="beak_lower" type="box" size="0.07 0.062 0.012" pos="0.285 0 0.345" rgba="0.90 0.42 0.08 1" mass="0.01" />
+      <geom name="r_eye_white" type="sphere" size="0.028" pos="0.228 -0.078 0.4415" rgba="1 1 1 1" mass="0.001" />
+      <geom name="l_eye_white" type="sphere" size="0.028" pos="0.228 0.078 0.4415" rgba="1 1 1 1" mass="0.001" />
+      <geom name="r_eye" type="sphere" size="0.014" pos="0.240 -0.090 0.4475" rgba="0.05 0.05 0.06 1" mass="0.001" />
+      <geom name="l_eye" type="sphere" size="0.014" pos="0.240 0.090 0.4475" rgba="0.05 0.05 0.06 1" mass="0.001" />
+      <geom name="tail" type="ellipsoid" size="0.10 0.07 0.06" pos="-0.25 0 0.27" euler="0 -31.5 0" rgba="0.99 0.72 0.12 1" mass="0.03" />
+      <body name="r_thigh" pos="0 -0.095 0">
+        <joint name="hip" type="hinge" pos="0 0 0" axis="0 1 0" limited="true" range="-70 45" damping="0.3" armature="0.01" />
+        <geom name="r_hip_ball" type="sphere" size="0.048" rgba="0.86 0.36 0.04 1" mass="0.02" />
+        <geom name="r_thigh_geom" type="capsule" fromto="0 0 0 0 0 -0.15" size="0.045" rgba="1 0.48 0.06 1" mass="0.12" />
+        <body name="r_shin" pos="0 0 -0.15">
+          <joint name="knee" type="hinge" pos="0 0 0" axis="0 1 0" limited="true" range="0 105" damping="0.3" armature="0.01" />
+          <geom name="r_knee_ball" type="sphere" size="0.042" rgba="0.86 0.36 0.04 1" mass="0.02" />
+          <geom name="r_shin_geom" type="capsule" fromto="0 0 0 0 0 -0.14" size="0.038" rgba="1 0.48 0.06 1" mass="0.10" />
+          <geom name="r_foot_heel" type="box" size="0.085 0.060 0.014" pos="0.045 0 -0.145" rgba="1 0.48 0.06 1" mass="0.04" />
+          <geom name="r_foot_front" type="box" size="0.040 0.040 0.014" pos="0.150 0 -0.145" rgba="1 0.48 0.06 1" mass="0.01" />
+          <geom name="r_foot_tip" type="box" size="0.030 0.022 0.014" pos="0.205 0 -0.145" rgba="1 0.48 0.06 1" mass="0.01" />
+          <site name="toe" type="sphere" pos="0.235 0 -0.145" size="0.012" rgba="0.05 0.75 0.38 1" />
+        </body>
+      </body>
+      <body name="l_thigh" pos="0 0.095 0" euler="0 -3 0">
+        <geom name="l_hip_ball" type="sphere" size="0.048" rgba="1 0.78 0.50 1" mass="0.02" />
+        <geom name="l_thigh_geom" type="capsule" fromto="0 0 0 0 0 -0.15" size="0.045" rgba="1 0.78 0.50 1" mass="0.12" />
+        <body name="l_shin" pos="0 0 -0.15" euler="0 14 0">
+          <geom name="l_knee_ball" type="sphere" size="0.042" rgba="1 0.78 0.50 1" mass="0.02" />
+          <geom name="l_shin_geom" type="capsule" fromto="0 0 0 0 0 -0.14" size="0.038" rgba="1 0.78 0.50 1" mass="0.10" />
+          <geom name="l_foot_heel" type="box" size="0.085 0.060 0.014" pos="0.045 0 -0.145" rgba="1 0.78 0.50 1" mass="0.04" />
+          <geom name="l_foot_front" type="box" size="0.040 0.040 0.014" pos="0.150 0 -0.145" rgba="1 0.78 0.50 1" mass="0.01" />
+          <geom name="l_foot_tip" type="box" size="0.030 0.022 0.014" pos="0.205 0 -0.145" rgba="1 0.78 0.50 1" mass="0.01" />
+        </body>
+      </body>
+    </body>
+    <geom name="stand_base" type="box" size="0.24 0.18 0.025" pos="-0.55 0 0.025" rgba="0.40 0.44 0.50 1" />
+    <geom name="stand_column" type="box" size="0.035 0.035 0.36" pos="-0.55 0 0.41" rgba="0.40 0.44 0.50 1" />
+    <geom name="stand_arm" type="capsule" fromto="-0.55 0 0.74 -0.27 0 0.74" size="0.022" rgba="0.40 0.44 0.50 1" />
+    <geom name="stand_back" type="box" size="0.012 0.095 0.075" pos="-0.265 0 0.72" rgba="0.40 0.44 0.50 1" />
+    <geom name="stand_clip_l" type="box" size="0.010 0.030 0.030" pos="-0.245 0.06 0.68" rgba="0.40 0.44 0.50 1" />
+    <geom name="stand_clip_r" type="box" size="0.010 0.030 0.030" pos="-0.245 -0.06 0.68" rgba="0.40 0.44 0.50 1" />
+  </worldbody>
+</mujoco>
