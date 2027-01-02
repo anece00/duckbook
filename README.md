@@ -2,6 +2,12 @@
 
 [파이썬과 MuJoCo로 만나는 Microduck](https://wikidocs.net/book/21907) · 김소현 CodeReflector · 1~3장 실습
 
+## r36 · 처음 읽는 순서
+
+**필수** · 1장에서 공을 관찰하고 2장에서 오른쪽 두 관절을 조립한 다음 3장에서 발끝의 움직임을 기록합니다. ZIP에는 ch02, ch03이 이미 있습니다. 폴더명을 바꾸거나 같은 파일을 새로 만들 필요가 없습니다.
+
+**선택** · 전체 코드를 직접 작성하거나 비교 모델을 바꿀 때는 복사본을 사용하세요. 01-06의 verify_experiments.py는 첫 공의 기본 설정에서 실행합니다.
+
 ## Windows 11 x64 · 처음이라면 여기서 시작하세요
 
 [실습 ZIP 받기](https://github.com/anece00/duckbook/raw/refs/heads/main/duckbook.zip) · [01-04 개발환경 구성](https://wikidocs.net/481257#01-04)
@@ -9,7 +15,7 @@
 1. **모두 압축 풀기**로 짧은 로컬 경로에 풉니다. 예를 들어 `D:\duckbook`을 열었을 때 `first_ball.py`와 `setup`이 함께 있어야 합니다. 기존 작업 폴더에는 덮어쓰지 마세요.
 2. 인터넷에 연결하고 **01_실습환경_설치.cmd**를 더블클릭합니다. 일반 사용자로 실행합니다. 처음에는 다운로드에 몇 분 걸릴 수 있습니다. Conda 약관이 나타나면 직접 읽고 결정하세요.
 3. **설치 검사 PASS**와 0.200초, 0.998895m를 확인합니다. Y와 Enter를 누르면 공이 떨어집니다. 약 3초마다 다시 떨어지면 창을 닫습니다. 그래픽 장치에 따라 드라이버 업데이트가 필요할 수 있습니다.
-4. 이후에는 **03_실습터미널_열기.cmd**를 엽니다. 아래 명령을 한 줄씩 실행합니다. 환경 선택과 폴더 이동이 끝난 창입니다. 종료는 `exit`입니다.
+4. 이후에는 **03_실습터미널_열기.cmd**를 엽니다. 아래 명령을 한 줄씩 실행합니다. 위키독스에서 **Windows 자동 설치**를 선택합니다. 이 창은 환경과 폴더가 이미 선택되어 있으므로 conda activate를 다시 실행하지 마세요. 종료는 `exit`입니다.
 
 ```bat
 python first_ball.py
@@ -22,7 +28,7 @@ python ch03/01_model_data.py
 ### 어떤 환경을 쓰나요?
 
 - 전용 터미널에서 `python -c "import sys; print(sys.executable)"`로 확인할 수 있습니다. VS Code는 선택 사항입니다. 인터프리터로 이 경로를 지정하세요.
-- 호환되는 기존 .venv나 감지된 Conda duckbook은 검사 후 재사용합니다. 새 Conda 환경은 실습 폴더의 `.duckbook` 아래에 별도 경로로 만듭니다. 전용 터미널을 사용하세요. 이름으로 활성화하면 기존 동명 환경이 열릴 수 있습니다. 위키독스에서는 **Windows Anaconda / Miniconda**를 선택합니다.
+- 호환되는 기존 .venv나 감지된 Conda duckbook은 검사 후 재사용합니다. 새 Conda 환경은 실습 폴더의 `.duckbook` 아래에 별도 경로로 만듭니다. 전용 터미널을 사용하세요. 이름으로 활성화하면 기존 동명 환경이 열릴 수 있습니다. 위키독스에서는 **Windows 자동 설치**를 선택합니다.
 - Conda가 없거나 생성에 실패하면 Python 3.12 x64로 .venv를 만듭니다. 기존 .venv가 맞지 않으면 별도 경로를 씁니다. 이 경우 전용 터미널에서 위 세 줄처럼 python으로 실행합니다. 일반 .venv는 위키독스 **Windows** 명령도 사용할 수 있습니다.
 - 3.12가 없으면 PyPI에서 [uv](https://docs.astral.sh/uv/) Windows x64 실행 파일을 담은 휠을 받아 SHA-256 검사 후 관리형 CPython을 준비합니다. Windows의 기본 Python과 영구 PATH는 변경하지 않습니다. 새 환경의 패키지는 `setup/windows.lock`의 해시로 검증합니다.
 - 자동 설치 후 아래 수동 설치나 검증기 v2.0을 중복 실행하지 마세요. 패키지 버전은 01~03장 공통 설정을 따릅니다. 폴더 이동이 필요하면 새 위치에 ZIP을 다시 풀고 설치하세요. 설치 오류 시 인터넷, 쓰기 권한, 조직의 실행 정책을 확인하세요. 보안 설정은 해제하지 마세요.
@@ -90,12 +96,14 @@ python3.12 -m venv .venv
 | 01-05 | `first_ball.py` | 공 낙하 GUI. 창을 닫으면 종료 |
 | 01-05 | `compare_gravity.py` | 지구 중력에서 0.2초 뒤 높이 0.998895 m |
 | 01-05 | `save_ball_gif.py` | my_first_ball.gif |
+| 01-06 선택 | `verify_experiments.py` | 중력, 질량, 접촉, 초기화 검증 |
 | 01-06 | `check_physics.py` | 창 없이 공의 높이 확인 |
 
 ## [2장 · 오리 조립](https://wikidocs.net/482049)
 
 `ch02/view_model.py models/01_box.xml`로 시작합니다. XML 경로는 스크립트 위치를 기준으로 읽습니다. 같은 방법으로 02_shapes.xml, 03_hierarchy.xml, 04_joints.xml, duck_leg.xml을 엽니다.
 
+- 02-01 선택 실험 · `ch02/view_model.py models/box_fall.xml --simulate`로 착지를 보고 `box_zero.xml`과 비교합니다.
 - 자세 예시 · `ch02/view_model.py models/duck_leg.xml --hip -20 --knee 50`
 - 중력 관찰 · `ch02/view_model.py models/04_joints.xml --hip -30 --knee 45 --simulate`
 - 화면 없는 검사 · `ch02/check_model.py`
@@ -112,6 +120,8 @@ python3.12 -m venv .venv
 | 03-06 | `ch03/06_record.py` | motion.csv와 motion.json |
 | 03-06 | `ch03/plot_log.py` | motion.png |
 | 03-06 | `ch03/make_gif.py` | motion.gif |
+
+기록과 그래프까지 먼저 확인하세요. GIF 재생은 선택입니다. 자동 설치 또는 전체 패키지 설치를 마쳤다면 Pillow 13.0.0을 다시 설치하지 않아도 됩니다.
 
 결과는 `ch03/outputs/`에 저장됩니다. 기본 명령을 반복하면 같은 이름의 결과가 바뀝니다. 별도 기록은 `ch03/06_record.py --hip -10 --knee 40 --output ch03/outputs/pose_b.csv`로 만듭니다. 공통 모듈과 models 폴더를 함께 보관하세요.
 
