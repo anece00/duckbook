@@ -1,7 +1,7 @@
 name: Windows reader ZIP
 on:
   push:
-    paths: [duckbook.zip, .github/workflows/windows-setup.yml]
+    paths: [duckbook.zip]
   workflow_dispatch:
 permissions:
   contents: read
@@ -43,5 +43,6 @@ jobs:
           if ($mode -eq 'local' -and (Get-Content .venv\keep.txt) -ne 'preserve') { throw 'Existing venv changed' }
           cmd /d /c "setup\start.cmd check --check-only"
           if ($LASTEXITCODE) { throw 'Recheck failed' }
-          & $py check_physics.py
+          & $py -X utf8 check_physics.py
           if ($LASTEXITCODE) { throw 'Physics failed' }
+
