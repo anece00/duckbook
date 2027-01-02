@@ -1,7 +1,7 @@
 name: Windows reader ZIP
 on:
   push:
-    paths: [duckbook.zip]
+    paths: [duckbook.zip, .github/workflows/windows-setup.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -45,4 +45,19 @@ jobs:
           if ($LASTEXITCODE) { throw 'Recheck failed' }
           & $py -X utf8 check_physics.py
           if ($LASTEXITCODE) { throw 'Physics failed' }
+      - name: Check the three reader entry points without opening a GUI
+        shell: pwsh
+        run: |
+          Set-Location 'C:\실습 확인\duckbook'
+          $env:PYTHONUTF8 = '1'
+          $original = Get-Content -Encoding utf8 .duckbook\python.txt
+          foreach ($index in '01','02','03') {
+            $cmd = (Get-Item "$index*.cmd").Name
+            $lines = if ($index -eq '03') { @('python -X utf8 -c "import sys;print(sys.executable)"', 'python check_physics.py','exit') } else { @('N','x') }
+            $output = $lines | cmd /d /c "$cmd" 2>&1 | Out-String
+            $rc = $LASTEXITCODE
+            Write-Output $output
+            if ($rc -or !$output.Contains($original)) { throw "Wrong Python or launcher failure: $index" }
+            if ($index -eq '03' -and !$output.Contains('0.999')) { throw 'Shell physics failed' }
+          }
 
