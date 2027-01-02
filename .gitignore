@@ -12,3 +12,6 @@ MUJOCO_LOG.TXT
 # Local Windows verification logs and isolated check files
 duckbook_0104_result_*.txt
 check_0104_*/
+
+.duckbook/
+logs/

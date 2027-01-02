@@ -1,6 +1,8 @@
 # Windows 11에서 Miniconda로 1~3장 실습하기
 
-[01-04 환경 선택](https://wikidocs.net/481257#env-conda-step-1)에서 **Windows Miniconda**를 선택합니다. 웹페이지의 선택은 표시와 복사 명령만 바꿉니다. PC에서는 아래 명령으로 환경을 직접 활성화하세요.
+[01-04 환경 선택](https://wikidocs.net/481257#env-conda-step-1)에서 **Windows Anaconda / Miniconda**를 선택합니다. 웹페이지의 선택은 표시와 복사 명령만 바꿉니다. PC에서는 아래 명령으로 환경을 직접 활성화하세요.
+
+자동 설치를 마쳤다면 [전용 터미널 사용법](README.md)을 따르세요. 아래 수동 설정은 생략합니다.
 
 ## 1. VS Code와 실습 폴더
 

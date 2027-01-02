@@ -2,11 +2,37 @@
 
 [파이썬과 MuJoCo로 만나는 Microduck](https://wikidocs.net/book/21907) · 김소현 CodeReflector · 1~3장 실습
 
-## 처음 실행하기
+## Windows 11 x64 · 처음이라면 여기서 시작하세요
+
+[실습 ZIP 받기](https://github.com/anece00/duckbook/raw/refs/heads/main/duckbook.zip) · [01-04 개발환경 구성](https://wikidocs.net/481257#01-04)
+
+1. **모두 압축 풀기**로 짧은 로컬 경로에 풉니다. 예를 들어 `D:\duckbook`을 열었을 때 `first_ball.py`와 `setup`이 함께 있어야 합니다. 기존 작업 폴더에는 덮어쓰지 마세요.
+2. 인터넷에 연결하고 **01_실습환경_설치.cmd**를 더블클릭합니다. 일반 사용자로 실행합니다. 처음에는 다운로드에 몇 분 걸릴 수 있습니다. Conda 약관이 나타나면 직접 읽고 결정하세요.
+3. **설치 검사 PASS**와 0.200초, 0.998895m를 확인합니다. Y와 Enter를 누르면 공이 떨어집니다. 약 3초마다 다시 떨어지면 창을 닫습니다. 그래픽 장치에 따라 드라이버 업데이트가 필요할 수 있습니다.
+4. 이후에는 **03_실습터미널_열기.cmd**를 엽니다. 아래 명령을 한 줄씩 실행합니다. 환경 선택과 폴더 이동이 끝난 창입니다. 종료는 `exit`입니다.
+
+```bat
+python first_ball.py
+python ch02/view_model.py models/01_box.xml
+python ch03/01_model_data.py
+```
+
+**02_실습환경_검사.cmd**는 재설치 없이 패키지, 공의 높이와 메모리에서 만든 PNG 및 두 프레임 GIF를 검사합니다. 실제 3D 창은 Y로 따로 확인하세요. 결과는 `logs`에 남습니다. 로그 공유 전 개인 경로를 가리세요. 다운로드 단계에서 실패하면 화면의 오류를 확인하세요.
+
+### 어떤 환경을 쓰나요?
+
+- 전용 터미널에서 `python -c "import sys; print(sys.executable)"`로 확인할 수 있습니다. VS Code는 선택 사항입니다. 인터프리터로 이 경로를 지정하세요.
+- 호환되는 기존 .venv나 감지된 Conda duckbook은 검사 후 재사용합니다. 새 Conda 환경은 실습 폴더의 `.duckbook` 아래에 별도 경로로 만듭니다. 전용 터미널을 사용하세요. 이름으로 활성화하면 기존 동명 환경이 열릴 수 있습니다. 위키독스에서는 **Windows Anaconda / Miniconda**를 선택합니다.
+- Conda가 없거나 생성에 실패하면 Python 3.12 x64로 .venv를 만듭니다. 기존 .venv가 맞지 않으면 별도 경로를 씁니다. 이 경우 전용 터미널에서 위 세 줄처럼 python으로 실행합니다. 일반 .venv는 위키독스 **Windows** 명령도 사용할 수 있습니다.
+- 3.12가 없으면 PyPI에서 [uv](https://docs.astral.sh/uv/) Windows x64 실행 파일을 담은 휠을 받아 SHA-256 검사 후 관리형 CPython을 준비합니다. Windows의 기본 Python과 영구 PATH는 변경하지 않습니다. 새 환경의 패키지는 `setup/windows.lock`의 해시로 검증합니다.
+- 자동 설치 후 아래 수동 설치나 검증기 v2.0을 중복 실행하지 마세요. 패키지 버전은 01~03장 공통 설정을 따릅니다. 폴더 이동이 필요하면 새 위치에 ZIP을 다시 풀고 설치하세요. 설치 오류 시 인터넷, 쓰기 권한, 조직의 실행 정책을 확인하세요. 보안 설정은 해제하지 마세요.
+
+## 직접 구성하려는 독자만 아래에서 한 가지 방법을 선택하세요
+
 
 압축을 풀고 `check_install.py`와 `first_ball.py`가 보이는 폴더를 VS Code에서 엽니다. 이 폴더가 책의 `duckbook`입니다. 모든 명령은 여기에서 실행합니다. 이미 책의 전용 환경을 만들었다면 가상환경 생성은 건너뜁니다.
 
-### Windows 11 · Miniconda
+### Windows 11 · Anaconda / Miniconda
 
 [Miniconda 설정과 1~3장 전체 실행 명령](MINICONDA.md) · [위키독스 환경 선택](https://wikidocs.net/481257#env-conda-step-1)
 
