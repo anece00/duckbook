@@ -1,4 +1,4 @@
-# Windows 11에서 Miniconda로 1~3장 실습하기
+# Windows 11에서 Miniconda로 1~4장 실습하기
 
 [01-04 환경 선택](https://wikidocs.net/481257#env-conda-step-1)에서 **Windows Anaconda / Miniconda**를 선택합니다. 웹페이지의 선택은 표시와 복사 명령만 바꿉니다. PC에서는 아래 명령으로 환경을 직접 활성화하세요.
 
@@ -7,8 +7,8 @@
 ## 1. VS Code와 실습 폴더
 
 1. VS Code에서 Microsoft의 Python 확장을 설치합니다.
-2. [실습 ZIP](https://github.com/anece00/duckbook/raw/refs/heads/main/duckbook.zip)을 풀고 `check_install.py`, `ch02`, `ch03`가 함께 있는 폴더를 엽니다.
-3. VS Code의 터미널에서 PowerShell을 엽니다. 3장까지 모든 명령을 이 폴더에서 한 줄씩 실행합니다.
+2. [실습 ZIP](https://github.com/anece00/duckbook/raw/refs/heads/main/duckbook.zip)을 풀고 `check_install.py`, `ch02`, `ch03`, `ch04`가 함께 있는 폴더를 엽니다.
+3. VS Code의 터미널에서 PowerShell을 엽니다. 4장까지 모든 명령을 이 폴더에서 한 줄씩 실행합니다.
 
 <a id="verify-0104"></a>
 ## 선택 실습 · 01-04 검증 프로그램으로 진행하기
@@ -82,7 +82,7 @@ VS Code에서 Ctrl+Shift+P를 누르고 **Python: Select Interpreter**에서 같
 
 [Conda의 혼용 지침](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#using-pip-in-an-environment)에 따라 전용 환경에 Python과 pip를 먼저 준비했습니다. [MuJoCo 3.14.0 공식 안내](https://mujoco.readthedocs.io/en/3.14.0/python.html#installation)는 엔진을 포함한 PyPI 패키지를 권장합니다. 활성화한 Python으로 pip를 실행해 다른 환경에 설치되는 실수를 줄입니다. 같은 환경에 MuJoCo를 두 방식으로 중복 설치하거나 pip에 --user를 붙이지 마세요.
 
-**1~3장 전체 설치**는 아래 명령 한 번으로 진행합니다. MuJoCo 3.14.0, NumPy, Matplotlib 3.10.8, Pillow 13.0.0이 포함됩니다.
+**1~4장 전체 설치**는 아래 명령 한 번으로 진행합니다. MuJoCo 3.14.0, NumPy, Matplotlib 3.10.8, Pillow 13.0.0이 포함됩니다.
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -130,6 +130,25 @@ python ch03/make_gif.py
 ```
 
 ch03/outputs 폴더에서 motion.csv, motion.json, motion.png, motion.gif를 확인하세요. 다시 실행하면 같은 이름의 결과를 덮어쓰므로 보관할 파일은 먼저 복사합니다. GIF 생성에는 OpenGL을 사용할 수 있는 환경이 필요합니다.
+
+### 4장 · 내 손으로 오리 다리 조종하기
+
+기존 환경에서 [4장 실습 안내](ch04/README.md)를 따라 하세요. 처음 네 명령과 데모는 창 없이 끝납니다. 마지막 명령이 뷰어를 엽니다.
+
+```powershell
+python ch04/01_add_motor.py
+python ch04/02_torque_vs_position.py
+python ch04/03_pd_hold.py
+python ch04/04_limits.py
+python ch04/05_keyboard.py --demo
+python ch04/05_keyboard.py
+```
+
+뷰어에서 방향키와 Home을 확인하고 창을 닫은 다음 04-06을 실행하세요. 기본 결과 파일은 `ch04/outputs/smooth.csv`입니다.
+
+```powershell
+python ch04/06_smooth.py
+```
 
 ## 6. 실습을 마칠 때
 
